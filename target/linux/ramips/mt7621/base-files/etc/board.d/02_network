@@ -78,7 +78,8 @@ ramips_setup_interfaces()
 	comfast,cf-e390ax|\
 	comfast,cf-ew72-v2|\
 	cudy,m1300-v2|\
-	cudy,m1800|\
+	cudy,m1800-v1|\
+	cudy,m1800-v2|\
 	dna,valokuitu-plus-ex400|\
 	genexis,pulse-ex400|\
 	humax,e10|\

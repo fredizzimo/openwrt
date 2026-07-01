@@ -6,9 +6,6 @@
 #include <dt-bindings/input/input.h>
 
 / {
-	compatible = "cudy,m1800", "mediatek,mt7621-soc";
-	model = "Cudy M1800";
-
 	aliases {
 		led-boot = &led_internet_white;
 		led-failsafe = &led_internet_white;
@@ -52,18 +49,10 @@
 	};
 };
 
-&gmac0 {
-	nvmem-cells = <&macaddr_bdinfo_de00 1>;
-	nvmem-cell-names = "mac-address";
-};
-
 &gmac1 {
 	status = "okay";
 	label = "lan";
 	phy-handle = <&ethphy4>;
-
-	nvmem-cells = <&macaddr_bdinfo_de00 0>;
-	nvmem-cell-names = "mac-address";
 };
 
 &ethphy4 {
@@ -94,7 +83,7 @@
 		m25p,fast-read;
 		broken-flash-reset;
 
-		partitions {
+		partitions: partitions {
 			compatible = "fixed-partitions";
 			#address-cells = <1>;
 			#size-cells = <1>;
@@ -127,47 +116,7 @@
 				};
 			};
 
-			partition@50000 {
-				compatible = "denx,uimage";
-				label = "firmware";
-				reg = <0x50000 0xfb0000>;
-			};
-
-			partition@1000000 {
-				label = "app";
-				reg = <0x1000000 0xfd0000>;
-				read-only;
-			};
-
-			partition@1fd0000 {
-				label = "debug";
-				reg = <0x1fd0000 0x10000>;
-				read-only;
-			};
-
-			partition@1fe0000 {
-				label = "backup";
-				reg = <0x1fe0000 0x10000>;
-				read-only;
-			};
-
-			partition@1ff0000 {
-				label = "bdinfo";
-				reg = <0x1ff0000 0x10000>;
-				read-only;
-
-				nvmem-layout {
-					compatible = "fixed-layout";
-					#address-cells = <1>;
-					#size-cells = <1>;
-
-					macaddr_bdinfo_de00: macaddr@de00 {
-						compatible = "mac-base";
-						reg = <0xde00 0x6>;
-						#nvmem-cell-cells = <1>;
-					};
-				};
-			};
+			/* additional partitions in DTS */
 		};
 	};
 };

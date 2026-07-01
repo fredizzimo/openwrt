@@ -765,15 +765,29 @@ define Device/cudy_m1300-v2
 endef
 TARGET_DEVICES += cudy_m1300-v2
 
-define Device/cudy_m1800
+define Device/cudy_m1800-v1
   $(Device/dsa-migration)
   DEVICE_VENDOR := Cudy
   DEVICE_MODEL := M1800
+  DEVICE_VARIANT := v1
   IMAGE_SIZE := 16064k
   UIMAGE_NAME := R17
   DEVICE_PACKAGES := kmod-mt7915-firmware -uboot-envtools
+  SUPPORTED_DEVICES += cudy,m1800 R17
 endef
-TARGET_DEVICES += cudy_m1800
+TARGET_DEVICES += cudy_m1800-v1
+
+define Device/cudy_m1800-v2
+  $(Device/dsa-migration)
+  DEVICE_VENDOR := Cudy
+  DEVICE_MODEL := M1800
+  DEVICE_VARIANT := v2
+  IMAGE_SIZE := 15872k
+  UIMAGE_NAME := R28
+  DEVICE_PACKAGES := kmod-mt7915-firmware -uboot-envtools
+  SUPPORTED_DEVICES += cudy,m1800 R28
+endef
+TARGET_DEVICES += cudy_m1800-v2
 
 define Device/cudy_r700
   $(Device/dsa-migration)
